@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>First 15 Guide — Student starter</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ef;
+      --surface: #fff;
+      --ink: #252b35;
+      --muted: #737985;
+      --line: #e8e4da;
+      --orange: #e95b16;
+      --orange-dark: #c8490c;
+      --orange-pale: #fff0e7;
+      --green: #357a50;
+      --green-pale: #e9f4eb;
+      --gold: #a56a11;
+      --gold-pale: #fff3d8;
+      --shadow: 0 12px 36px rgba(49, 42, 28, .055);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible + span {
+      outline: 3px solid rgba(233, 91, 22, .42);
+      outline-offset: 3px;
+    }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 0 28px 42px; }
+    .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; background: var(--orange); color: white; border-radius: 13px; font-size: 15px; font-weight: 850; letter-spacing: -.08em; }
+    .brand-name { font-size: 15px; font-weight: 780; letter-spacing: -.025em; }
+    .brand-caption { margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .top-note { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #54a16b; }
+    .main-nav { display: flex; gap: 5px; padding: 22px 0 0; }
+    .nav-button { border: 0; background: transparent; padding: 10px 15px; border-radius: 10px; color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 650; }
+    .nav-button:hover { color: var(--ink); background: rgba(255,255,255,.7); }
+    .nav-button.active { color: var(--orange-dark); background: var(--orange-pale); }
+    main { padding-top: 22px; min-height: 600px; }
+    .hero { display: grid; grid-template-columns: 1.5fr .8fr; align-items: center; gap: 30px; min-height: 214px; padding: 32px 38px; border: 1px solid #f0dfd1; border-radius: 24px; background: radial-gradient(circle at 82% 28%, rgba(255,255,255,.94), transparent 25%), linear-gradient(115deg, #fff5ec, #fffaf3 55%, #f8eddf); overflow: hidden; }
+    .eyebrow { color: var(--orange-dark); font-size: 10px; letter-spacing: .14em; font-weight: 800; text-transform: uppercase; }
+    h1 { margin: 12px 0 9px; max-width: 560px; font-size: clamp(30px, 4vw, 46px); line-height: 1.06; letter-spacing: -.055em; font-weight: 780; }
+    .hero p { margin: 0; max-width: 500px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .hero-art { display: flex; align-items: center; justify-content: center; min-height: 145px; }
+    .day-seal { position: relative; display: grid; place-items: center; width: 138px; height: 138px; border: 1px solid #efd6c3; border-radius: 50%; background: rgba(255,255,255,.73); transform: rotate(-8deg); }
+    .day-seal:before { content: ""; position: absolute; inset: 9px; border: 1px dashed #eac6a7; border-radius: inherit; }
+    .seal-number { color: var(--orange); font-size: 48px; font-weight: 800; letter-spacing: -.08em; line-height: 1; }
+    .seal-label { margin-top: 5px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .screen { padding-top: 27px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 17px; }
+    h2 { margin: 0; font-size: 21px; line-height: 1.25; letter-spacing: -.035em; }
+    h3 { margin: 0; font-size: 14px; letter-spacing: -.02em; }
+    .subheading { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(260px, .82fr); gap: 19px; align-items: start; }
+    .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+    .card { border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); }
+    .card-pad { padding: 20px; }
+    .progress-card { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .progress-number { color: var(--orange-dark); font-size: 29px; font-weight: 780; letter-spacing: -.06em; white-space: nowrap; }
+    .progress-track { height: 7px; margin-top: 14px; overflow: hidden; border-radius: 99px; background: #f0ede6; }
+    .progress-fill { height: 100%; min-width: 0; border-radius: inherit; background: var(--orange); transition: width .25s ease; }
+    .day-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; }
+    .day-strip { display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 7px; scrollbar-width: thin; }
+    .day-button { flex: 0 0 42px; height: 42px; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 700; }
+    .day-button:hover { border-color: #efb18d; color: var(--orange-dark); }
+    .day-button.selected { border-color: var(--orange); background: var(--orange); color: white; box-shadow: 0 5px 13px rgba(233,91,22,.2); }
+    .task-list { display: grid; gap: 9px; }
+    .task-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 68px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 14px; background: #fff; text-align: left; cursor: pointer; transition: border-color .16s, transform .16s, box-shadow .16s; }
+    .task-row:hover { transform: translateY(-1px); border-color: #e9b08f; box-shadow: 0 5px 14px rgba(49,42,28,.06); }
+    .task-symbol { flex: 0 0 31px; width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px; background: var(--orange-pale); color: var(--orange); font-size: 13px; font-weight: 800; }
+    .task-copy { min-width: 0; flex: 1; }
+    .task-title { display: block; overflow: hidden; color: var(--ink); font-size: 13px; font-weight: 720; text-overflow: ellipsis; white-space: nowrap; }
+    .task-meta { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .status { flex: 0 0 auto; border-radius: 99px; padding: 6px 9px; font-size: 10px; font-weight: 750; }
+    .status.completed { background: var(--green-pale); color: var(--green); }
+    .status.in-progress { background: var(--gold-pale); color: var(--gold); }
+    .status.not-started { background: #f0eee8; color: #777a80; }
+    .area-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .area-card { min-height: 91px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: white; text-align: left; cursor: pointer; transition: border-color .16s, transform .16s; }
+    .area-card:hover { transform: translateY(-1px); border-color: #e9b08f; }
+    .area-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .area-icon { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 8px; background: var(--orange-pale); color: var(--orange); font-size: 12px; font-weight: 800; }
+    .area-count { color: var(--muted); font-size: 10px; }
+    .area-name { display: block; margin-top: 11px; font-size: 12px; font-weight: 720; }
+    .area-progress { display: block; height: 4px; margin-top: 9px; border-radius: 9px; background: #f0ede6; overflow: hidden; }
+    .area-progress span { display: block; height: 100%; border-radius: inherit; background: var(--orange); }
+    .side-note { padding: 17px; border: 1px solid #e8e5d9; border-radius: 15px; background: #f1efe7; }
+    .note-icon { margin-bottom: 8px; font-size: 16px; }
+    .side-note p { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .text-button { padding: 0; border: 0; background: none; color: var(--orange-dark); cursor: pointer; font-size: 11px; font-weight: 700; }
+    .text-button:hover { text-decoration: underline; }
+    .day-group { margin: 0 0 22px; }
+    .day-group h3 { margin-bottom: 10px; }
+    .detail-top { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .back-button { width: 36px; height: 36px; flex: 0 0 36px; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--ink); cursor: pointer; font-size: 17px; }
+    .back-button:hover { border-color: #e9b08f; color: var(--orange-dark); }
+    .detail-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); gap: 18px; align-items: start; }
+    .task-intro { display: flex; align-items: center; gap: 13px; padding: 20px; }
+    .task-intro .task-symbol { width: 40px; height: 40px; flex-basis: 40px; font-size: 16px; }
+    .task-intro h3 { font-size: 17px; }
+    .steps { display: grid; gap: 0; margin-top: 14px; }
+    .step { display: flex; align-items: flex-start; gap: 11px; min-height: 43px; padding: 10px 0; border-bottom: 1px solid #f0eee9; color: #515762; font-size: 12px; line-height: 1.5; cursor: pointer; }
+    .step:last-child { border-bottom: 0; }
+    .step input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .step-check { flex: 0 0 19px; width: 19px; height: 19px; display: grid; place-items: center; border: 1.5px solid #d6d2c8; border-radius: 6px; color: transparent; font-size: 11px; font-weight: 800; }
+    .step input:checked + .step-check { border-color: var(--green); background: var(--green); color: white; }
+    .step input:checked ~ .step-text { color: #888b91; text-decoration: line-through; }
+    .status-choice { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; margin-top: 12px; }
+    .status-choice button { min-height: 41px; padding: 7px; border: 1px solid var(--line); border-radius: 10px; background: white; color: #666b74; cursor: pointer; font-size: 10px; font-weight: 700; }
+    .status-choice button:hover { border-color: #e9b08f; }
+    .status-choice button.active { border-color: var(--orange); background: var(--orange); color: white; }
+    .disclaimer { margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .primary-button { width: 100%; margin-top: 15px; padding: 13px; border: 0; border-radius: 11px; background: var(--orange); color: white; cursor: pointer; font-size: 12px; font-weight: 750; }
+    .primary-button:hover { background: var(--orange-dark); }
+    .official-label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 99px; background: var(--green-pale); color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .help-title { margin: 16px 0 20px; font-size: 17px; line-height: 1.4; }
+    .info-list { display: grid; }
+    .info-row { display: flex; justify-content: space-between; gap: 15px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 11px; }
+    .info-row span:first-child { color: var(--muted); }
+    .info-row span:last-child { text-align: right; font-weight: 650; }
+    .source-note { margin: 13px 0 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .metric-list { display: grid; gap: 8px; }
+    .metric-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; color: #565b64; font-size: 12px; }
+    .metric-value { color: var(--ink); font-weight: 750; }
+    .area-progress-row { padding: 15px 0; border-bottom: 1px solid #f0eee9; }
+    .area-progress-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .area-progress-row:first-child { padding-top: 0; }
+    .area-progress-row .area-top { margin-bottom: 9px; }
+    .area-progress-row .area-progress { height: 6px; margin: 0; }
+    .empty { padding: 26px 18px; border: 1px dashed #dbd6ca; border-radius: 14px; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
+    .footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 28px; padding: 16px 2px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .footer strong { color: #575c65; font-weight: 700; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 3; max-width: min(360px, calc(100vw - 32px)); padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 10px 28px rgba(35,32,24,.12); color: var(--ink); font-size: 12px; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 760px) {
+      .shell { padding: 0 17px 30px; }
+      .topbar { height: 70px; }
+      .top-note { font-size: 0; }
+      .top-note .live-dot { width: 9px; height: 9px; }
+      main { padding-top: 16px; min-height: 520px; }
+      .hero { grid-template-columns: 1fr auto; gap: 10px; min-height: 174px; padding: 23px 20px; border-radius: 20px; }
+      .hero-art { min-height: 110px; }
+      .day-seal { width: 100px; height: 100px; }
+      .day-seal:before { inset: 6px; }
+      .seal-number { font-size: 36px; }
+      .seal-label { font-size: 8px; }
+      h1 { font-size: clamp(28px, 7vw, 39px); }
+      .hero p { font-size: 12px; }
+      .dashboard-grid, .detail-layout { grid-template-columns: 1fr; }
+      .screen { padding-top: 22px; }
+      .card-pad { padding: 17px; }
+      .side-note { display: none; }
+      .footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      .shell { padding-right: 13px; padding-left: 13px; }
+      .main-nav { padding-top: 14px; }
+      .nav-button { padding: 9px 12px; font-size: 12px; }
+      .hero { grid-template-columns: 1fr; padding: 20px; }
+      .hero-art { display: none; }
+      .task-row { gap: 9px; padding: 11px; }
+      .task-symbol { flex-basis: 28px; width: 28px; height: 28px; }
+      .task-title { font-size: 12px; }
+      .status { padding: 5px 7px; font-size: 9px; }
+      .area-grid { gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" data-view="dashboard" aria-label="First 15 Guide home">
+        <span class="brand-mark">15</span>
+        <span><span class="brand-name">First 15 Guide</span><span class="brand-caption">Your student starter</span></span>
+      </a>
+      <div class="top-note"><span class="live-dot" aria-hidden="true"></span> A calmer start, one day at a time</div>
+    </header>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-button active" type="button" data-view="dashboard">Dashboard</button>
+      <button class="nav-button" type="button" data-view="checklist">Checklist</button>
+      <button class="nav-button" type="button" data-view="progress">Progress</button>
+    </nav>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">A little more at home</div>
+          <h1 id="hero-title">Your first 15 days,<br>one step at a time.</h1>
+          <p>Find your bearings with a simple guide to campus, hostel, admin and your timetable.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="day-seal"><div><div class="seal-number">15</div><div class="seal-label">days to settle in</div></div></div>
+        </div>
+      </section>
+      <div id="screen" aria-live="polite"></div>
+    </main>
+    <footer class="footer">
+      <strong>First 15 Guide · Prototype</strong>
+      <span>Sample content only · No UMS connection · No student accounts</span>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script>
+    const AREAS = ["Timetable & UMS", "Campus", "Hostel", "Admin"];
+    const AREA_ICONS = { "Timetable & UMS": "T", Campus: "C", Hostel: "H", Admin: "A" };
+    const SESSION_STORAGE_KEY = "first-15-guide-session-v1";
+    let tasks = [];
+    let view = "dashboard";
+    let selectedDay = 1;
+    let selectedArea = null;
+    let selectedTaskId = null;
+    let previousView = "checklist";
+    let toastTimer;
+    const pendingUpdates = new Set();
+    const screen = document.getElementById("screen");
+
+    function getSessionId() {
+      const savedSessionId = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (savedSessionId && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(savedSessionId)) {
+        return savedSessionId;
+      }
+      const sessionId = crypto.randomUUID();
+      localStorage.setItem(SESSION_STORAGE_KEY, sessionId);
+      return sessionId;
+    }
+
+    const sessionId = getSessionId();
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+
+    async function apiRequest(path, options = {}) {
+      const response = await fetch(path, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          "X-Student-Session": sessionId,
+          ...options.headers
+        }
+      });
+
+      let payload;
+      try {
+        payload = response.status === 204 ? null : await response.json();
+      } catch (error) {
+        throw new Error("The backend returned an invalid response.", { cause: error });
+      }
+
+      if (!response.ok) throw new Error(payload && payload.error ? payload.error : `Request failed (${response.status}).`);
+      return payload;
+    }
+
+    async function saveTaskProgress(task, previous) {
+      pendingUpdates.add(task.id);
+      render();
+      try {
+        const saved = await apiRequest(`/api/tasks/${encodeURIComponent(task.id)}/progress`, {
+          method: "PUT",
+          body: JSON.stringify({ status: task.status, checkedSteps: task.checkedSteps })
+        });
+        task.status = saved.status;
+        task.checkedSteps = saved.checkedSteps;
+      } catch (error) {
+        console.error(`Could not save progress for ${task.id}.`, error);
+        task.status = previous.status;
+        task.checkedSteps = previous.checkedSteps;
+        showToast("Your change could not be saved. Check that the backend is running and try again.");
+      } finally {
+        pendingUpdates.delete(task.id);
+        render();
+      }
+    }
+
+    async function initialize() {
+      screen.innerHTML = `<section class="screen"><div class="empty">Loading your guide…</div></section>`;
+      try {
+        const result = await apiRequest("/api/tasks");
+        if (!result || !Array.isArray(result.tasks)) throw new Error("The backend returned an invalid task list.");
+        tasks = result.tasks;
+        render();
+      } catch (error) {
+        console.error("Could not load the First 15 Guide from the backend.", error);
+        screen.innerHTML = `<section class="screen"><div class="empty"><strong>Couldn't connect to the guide.</strong><br>Start the backend with <code>npm start</code>, then open this page at <code>http://127.0.0.1:3000</code>.</div></section>`;
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+
+    function statusClass(status) {
+      return status.toLowerCase().replace(" ", "-");
+    }
+
+    function statusBadge(status) {
+      return `<span class="status ${statusClass(status)}">${escapeHTML(status)}</span>`;
+    }
+
+    function taskRow(task) {
+      return `<button class="task-row" type="button" data-task="${task.id}" aria-label="Open ${escapeHTML(task.title)}, ${escapeHTML(task.status)}">
+        <span class="task-symbol" aria-hidden="true">${AREA_ICONS[task.area]}</span>
+        <span class="task-copy"><span class="task-title">${escapeHTML(task.title)}</span><span class="task-meta">Day ${task.day} · ${escapeHTML(task.area)}</span></span>
+        ${statusBadge(task.status)}
+      </button>`;
+    }
+
+    function progressCounts(items) {
+      return {
+        total: items.length,
+        completed: items.filter(task => task.status === "Completed").length,
+        inProgress: items.filter(task => task.status === "In progress").length,
+        notStarted: items.filter(task => task.status === "Not started").length
+      };
+    }
+
+    function startedPercent(items) {
+      const counts = progressCounts(items);
+      return counts.total ? Math.round(((counts.completed + counts.inProgress) / counts.total) * 100) : 0;
+    }
+
+    function progressCard(items, label) {
+      const percent = startedPercent(items);
+      const counts = progressCounts(items);
+      return `<div class="card card-pad progress-card"><div style="flex:1"><h3>${escapeHTML(label)}</h3><div class="subheading">${counts.completed + counts.inProgress} of ${counts.total} tasks completed or underway</div><div class="progress-track" role="progressbar" aria-label="${escapeHTML(label)}" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:${percent}%"></div></div></div><div class="progress-number">${percent}%</div></div>`;
+    }
+
+    function areaCard(area) {
+      const items = tasks.filter(task => task.area === area);
+      const count = progressCounts(items);
+      return `<button class="area-card" type="button" data-area="${escapeHTML(area)}">
+        <span class="area-top"><span class="area-icon" aria-hidden="true">${AREA_ICONS[area]}</span><span class="area-count">${count.completed + count.inProgress}/${count.total} started</span></span>
+        <span class="area-name">${escapeHTML(area)}</span>
+        <span class="area-progress"><span style="width:${startedPercent(items)}%"></span></span>
+      </button>`;
+    }
+
+    function daySelector() {
+      return `<div class="day-strip" aria-label="Choose a day">${Array.from({ length: 15 }, (_, index) => {
+        const day = index + 1;
+        return `<button type="button" class="day-button${day === selectedDay ? " selected" : ""}" data-day="${day}" aria-pressed="${day === selectedDay}">${day}</button>`;
+      }).join("")}</div>`;
+    }
+
+    function renderDashboard() {
+      const dayTasks = tasks.filter(task => task.day === selectedDay);
+      screen.innerHTML = `<section class="screen" aria-labelledby="screen-title">
+        <div class="section-heading"><div><h2 id="screen-title">A good place to begin</h2><p class="subheading">Small steps add up. Pick what feels right for today.</p></div><button class="text-button" type="button" data-view="checklist">See all tasks →</button></div>
+        <div class="dashboard-grid">
+          <div class="stack">
+            ${progressCard(tasks, "Your overall progress")}
+            <section class="card card-pad"><div class="day-header"><div><h3>Choose a day</h3><p class="subheading">Jump around whenever you need to.</p></div></div>${daySelector()}</section>
+            <section><div class="section-heading"><div><h3>Day ${selectedDay} tasks</h3><p class="subheading">${dayTasks.length ? "A few things to get you settled." : "No sample tasks are scheduled for this day."}</p></div></div>
+              <div class="task-list">${dayTasks.length ? dayTasks.map(taskRow).join("") : `<div class="empty">Take today at your own pace. Browse the checklist to see the sample tasks.</div>`}</div>
+            </section>
+          </div>
+          <aside class="stack">
+            <section><div class="section-heading"><div><h3>Browse by area</h3><p class="subheading">Find the help you need.</p></div></div><div class="area-grid">${AREAS.map(areaCard).join("")}</div></section>
+            <div class="side-note"><div class="note-icon" aria-hidden="true">✦</div><h3>Just a guide, not a connection</h3><p>This local prototype saves checklist progress under a random browser ID. It does not connect to UMS.</p></div>
+          </aside>
+        </div>
+      </section>`;
+    }
+
+    function renderChecklist() {
+      const days = [...new Set(tasks.map(task => task.day))].sort((a, b) => a - b);
+      screen.innerHTML = `<section class="screen" aria-labelledby="screen-title">
+        <div class="section-heading"><div><h2 id="screen-title">Day-by-day checklist</h2><p class="subheading">A sample path through your first 15 days. Do it in your own order.</p></div></div>
+        <div class="card card-pad">${days.map(day => `<section class="day-group"><h3>Day ${day}</h3><div class="task-list">${tasks.filter(task => task.day === day).map(taskRow).join("")}</div></section>`).join("")}</div>
+      </section>`;
+    }
+
+    function renderArea() {
+      const items = tasks.filter(task => task.area === selectedArea);
+      screen.innerHTML = `<section class="screen" aria-labelledby="screen-title">
+        <div class="detail-top"><button class="back-button" type="button" data-back aria-label="Go back">←</button><div><h2 id="screen-title">${escapeHTML(selectedArea)}</h2><p class="subheading">${items.length} sample tasks in this area</p></div></div>
+        <div class="stack">${items.map(taskRow).join("")}</div>
+      </section>`;
+    }
+
+    function renderTask() {
+      const task = tasks.find(item => item.id === selectedTaskId);
+      if (!task) { view = "checklist"; render(); return; }
+      screen.innerHTML = `<section class="screen" aria-labelledby="screen-title">
+        <div class="detail-top"><button class="back-button" type="button" data-back aria-label="Go back">←</button><div><h2 id="screen-title">Task detail</h2><p class="subheading">One small step at a time.</p></div></div>
+        <div class="detail-layout">
+          <div class="stack">
+            <article class="card task-intro"><span class="task-symbol" aria-hidden="true">${AREA_ICONS[task.area]}</span><div><h3>${escapeHTML(task.title)}</h3><p class="subheading">Day ${task.day} · ${escapeHTML(task.area)}</p><div style="margin-top:9px">${statusBadge(task.status)}</div></div></article>
+            <section class="card card-pad"><h3>Steps</h3><div class="steps">${task.steps.map((step, index) => `<label class="step"><input type="checkbox" data-step="${index}" ${task.checkedSteps.includes(index) ? "checked" : ""} ${pendingUpdates.has(task.id) ? "disabled" : ""}><span class="step-check" aria-hidden="true">✓</span><span class="step-text">${escapeHTML(step)}</span></label>`).join("")}</div></section>
+                <section class="card card-pad"><h3>Update status</h3><div class="status-choice">${["Not started", "In progress", "Completed"].map(status => `<button type="button" data-status="${status}" class="${task.status === status ? "active" : ""}" aria-pressed="${task.status === status}" ${pendingUpdates.has(task.id) ? "disabled" : ""}>${status}</button>`).join("")}</div><p class="disclaimer">This updates your checklist only, not UMS.</p><button class="primary-button" type="button" data-help>Need help? See help route</button></section>
+          </div>
+          <aside class="side-note"><div class="note-icon" aria-hidden="true">✦</div><h3>Go at your own pace</h3><p>You can update your status at any time. This local prototype stores progress without creating an account.</p></aside>
+        </div>
+      </section>`;
+    }
+
+    function renderHelp() {
+      const task = tasks.find(item => item.id === selectedTaskId);
+      if (!task) { view = "checklist"; render(); return; }
+      screen.innerHTML = `<section class="screen" aria-labelledby="screen-title">
+        <div class="detail-top"><button class="back-button" type="button" data-back aria-label="Go back">←</button><div><h2 id="screen-title">Help route</h2><p class="subheading">Who might be able to point you in the right direction.</p></div></div>
+        <article class="card card-pad" style="max-width:720px">
+          <span class="official-label">Sample source</span>
+          <h3 class="help-title">${escapeHTML(task.office)}</h3>
+          <div class="info-list">
+            <div class="info-row"><span>For task</span><span>${escapeHTML(task.title)}</span></div>
+            <div class="info-row"><span>Responsible office</span><span>${escapeHTML(task.office)}</span></div>
+            <div class="info-row"><span>Suggested location</span><span>${escapeHTML(task.location)}</span></div>
+            <div class="info-row"><span>Office hours</span><span>${escapeHTML(task.hours)}</span></div>
+            <div class="info-row"><span>Last verified</span><span>${escapeHTML(task.verified)}</span></div>
+          </div>
+          <p class="source-note">This route is placeholder content for the prototype, not verified university guidance. Please confirm current offices, locations and hours through official LPU channels.</p>
+        </article>
+      </section>`;
+    }
+
+    function renderProgress() {
+      const counts = progressCounts(tasks);
+      screen.innerHTML = `<section class="screen" aria-labelledby="screen-title">
+        <div class="section-heading"><div><h2 id="screen-title">Your progress</h2><p class="subheading">A little momentum is still momentum.</p></div></div>
+        <div class="detail-layout">
+          <div class="stack">
+            ${progressCard(tasks, "Overall")}
+            <section class="card card-pad"><h3>By status</h3><div class="metric-list" style="margin-top:10px">
+              <div class="metric-row"><span>Completed</span><span class="metric-value">${counts.completed}</span></div>
+              <div class="metric-row"><span>In progress</span><span class="metric-value">${counts.inProgress}</span></div>
+              <div class="metric-row"><span>Not started</span><span class="metric-value">${counts.notStarted}</span></div>
+            </div></section>
+          </div>
+          <section class="card card-pad"><h3>By area</h3><div style="margin-top:17px">${AREAS.map(area => {
+            const items = tasks.filter(task => task.area === area);
+            const areaCounts = progressCounts(items);
+            const percent = startedPercent(items);
+            return `<div class="area-progress-row"><div class="area-top"><span class="task-title">${escapeHTML(area)}</span><span class="area-count">${areaCounts.completed + areaCounts.inProgress}/${areaCounts.total}</span></div><div class="area-progress" role="progressbar" aria-label="${escapeHTML(area)}" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"><span style="width:${percent}%"></span></div></div>`;
+          }).join("")}</div></section>
+        </div>
+      </section>`;
+    }
+
+    function render() {
+      document.querySelectorAll(".nav-button").forEach(button => button.classList.toggle("active", button.dataset.view === view || (["area", "task", "help"].includes(view) && button.dataset.view === "checklist")));
+      if (view === "dashboard") renderDashboard();
+      else if (view === "checklist") renderChecklist();
+      else if (view === "area") renderArea();
+      else if (view === "task") renderTask();
+      else if (view === "help") renderHelp();
+      else renderProgress();
+    }
+
+    document.addEventListener("click", async event => {
+      const target = event.target.closest("button, a");
+      if (!target) return;
+      if (target.dataset.view) {
+        view = target.dataset.view;
+        render();
+      } else if (target.dataset.day) {
+        selectedDay = Number(target.dataset.day);
+        render();
+      } else if (target.dataset.area) {
+        selectedArea = target.dataset.area;
+        previousView = view;
+        view = "area";
+        render();
+      } else if (target.dataset.task) {
+        selectedTaskId = target.dataset.task;
+        previousView = view;
+        view = "task";
+        render();
+      } else if (target.dataset.status) {
+        const task = tasks.find(item => item.id === selectedTaskId);
+        if (task && !pendingUpdates.has(task.id)) {
+          const previous = { status: task.status, checkedSteps: [...task.checkedSteps] };
+          task.status = target.dataset.status;
+          await saveTaskProgress(task, previous);
+        }
+      } else if (target.hasAttribute("data-help")) {
+        previousView = "task";
+        view = "help";
+        render();
+      } else if (target.hasAttribute("data-back")) {
+        view = previousView;
+        render();
+      }
+    });
+
+    document.addEventListener("change", async event => {
+      const input = event.target;
+      if (!input.matches("input[data-step]")) return;
+      const task = tasks.find(item => item.id === selectedTaskId);
+      if (!task || pendingUpdates.has(task.id)) return;
+      const previous = { status: task.status, checkedSteps: [...task.checkedSteps] };
+      const index = Number(input.dataset.step);
+      task.checkedSteps = input.checked
+        ? [...new Set([...task.checkedSteps, index])]
+        : task.checkedSteps.filter(item => item !== index);
+      await saveTaskProgress(task, previous);
+    });
+
+    initialize();
+  </script>
+</body>
+</html>
